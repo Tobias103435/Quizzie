@@ -1,0 +1,274 @@
+@import url("https://fonts.googleapis.com/css2?family=Jaro:opsz@6..72&display=swap");
+
+:root {
+  --font-main: "Jaro", sans-serif;
+  --font-alt: sans-serif;
+
+  --body-bg: linear-gradient(180deg, #f8f7ff 0%, #f1efff 100%);
+  --body-color: #222;
+  --body-padding-block: clamp(1.5rem, 4vw, 3rem);
+  --body-gap: 1.2rem;
+
+  --btn-radius: 999rem;
+  --btn-padding: clamp(0.7rem, 2.2vw, 1rem);
+  --btn-font-size: clamp(1rem, 2.4vw, 1.25rem);
+  --btn-shadow: 0 0.6rem 1.4rem rgba(147, 129, 255, 0.28);
+  --btn-hover-shadow: 0 0.9rem 1.8rem rgba(147, 129, 255, 0.38);
+  --btn-orange-bg: linear-gradient(135deg, #ffb84d, #ff9f1c);
+  --btn-gekozen-bg: linear-gradient(135deg, #4cd964, #2ecc71);
+  --btn-goed-bg: linear-gradient(135deg, #1cc722, #459f48);
+  --btn-fout-bg: #ca3d3d;
+
+  --body-btn-bg: #1cc722;
+  --body-btn-hover-bg: #4caf50;
+  --body-btn-shadow: 0 0.7rem 1.6rem rgba(147, 129, 255, 0.3);
+  --body-btn-hover-shadow: 0 1rem 2rem rgba(147, 129, 255, 0.4);
+  --body-btn-radius: 1.2rem;
+  --body-btn-padding-inline: clamp(1.2rem, 3vw, 1.8rem);
+
+  --content-bg: linear-gradient(180deg, #ffffff 0%, #f6f4ff 100%);
+  --content-radius: 1.2rem;
+  --content-shadow: 0 0.8rem 2rem rgba(147, 129, 255, 0.18);
+  --content-padding: clamp(0.9rem, 2.5vw, 1.3rem);
+
+  --content-btn-padding: 0.45rem 0.9rem;
+  --content-btn-radius: 0.7rem;
+  --content-btn-bg: #ece9ff;
+  --content-btn-hover-bg: #dcd6ff;
+  --content-btn-font-size: clamp(0.9rem, 2vw, 1rem);
+
+  --text-ant-padding: 0.35rem 0;
+  --text-ant-font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+
+  --links-bg: rgba(255, 255, 255, 0.857);
+  --links-gap: 1rem;
+  --links-padding: 1.6rem;
+  --links-radius: 2rem;
+  --links-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.15);
+  --links-transition: 0.25s ease;
+  --links-z-index: 9;
+  --links-latenzien-transform: translate(-50%, -60%);
+  --links-opacity-hidden: 0;
+  --links-opacity-visible: 1;
+
+  --links-block-gap: 0.8rem;
+  --links-block-div-size: 1.5rem;
+  --links-block-font-size: 1rem;
+
+  --oranje: #ff9f1c;
+  --donker: #ca3d3d;
+  --licht: #459f48;
+
+  --links-close-color: red;
+  --links-close-font-size: 1.5rem;
+
+  --links-mobile-width: 90%;
+  --links-mobile-padding: 1.5rem;
+  --links-mobile-block-font-size: 0.9rem;
+  --links-mobile-div-size: 1.2rem;
+  --links-mobile-close-font-size: 1.2rem;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+}
+
+p {
+  font-family: var(--font-alt);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--body-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-block: var(--body-padding-block);
+  gap: var(--body-gap);
+  color: var(--body-color);
+}
+
+#dropdown {
+  width: min(48rem, 92vw);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.btn {
+  width: 100%;
+  padding: var(--btn-padding);
+  border: none;
+  border-radius: var(--btn-radius);
+  background: var(--btn-goed-bg);
+  color: white;
+  font-weight: bold;
+  font-size: var(--btn-font-size);
+  cursor: pointer;
+  transition: 0.18s ease;
+  box-shadow: var(--btn-shadow);
+}
+
+.btn:hover {
+  transform: translateY(-0.12rem);
+  box-shadow: var(--btn-hover-shadow);
+}
+
+.btn.Orange {
+  background: var(--btn-orange-bg);
+}
+
+.btn.jGekozen {
+  background: var(--btn-gekozen-bg);
+}
+
+.content {
+  width: 100%;
+  background: var(--content-bg);
+  border-radius: var(--content-radius);
+  box-shadow: var(--content-shadow);
+  padding: var(--content-padding);
+  display: none;
+}
+
+.ant {
+  padding: var(--text-ant-padding);
+  font-size: var(--text-ant-font-size);
+  font-family: var(--font-alt);
+}
+
+.content button {
+  margin-top: 0.6rem;
+  margin-inline: 0.3rem;
+  padding: var(--content-btn-padding);
+  border: none;
+  border-radius: var(--content-btn-radius);
+  cursor: pointer;
+  font-size: var(--content-btn-font-size);
+  background: var(--content-btn-bg);
+  transition: 0.15s ease;
+}
+
+.content button:hover {
+  background: var(--content-btn-hover-bg);
+}
+
+body > button {
+  margin-top: 0.8rem;
+  padding: var(--btn-padding) var(--body-btn-padding-inline);
+  border: none;
+  border-radius: var(--body-btn-radius);
+  background: var(--body-btn-bg);
+  color: white;
+  font-size: var(--btn-font-size);
+  cursor: pointer;
+  box-shadow: var(--body-btn-shadow);
+  transition: 0.18s ease;
+}
+
+body > button:hover {
+  transform: translateY(-0.12rem);
+  box-shadow: var(--body-btn-hover-shadow);
+  background: var(--body-btn-hover-bg);
+}
+
+.btn.fout {
+  background: var(--btn-fout-bg);
+}
+
+.btn.goed {
+  background: var(--btn-goed-bg);
+}
+
+#fout {
+  color: red;
+}
+
+.links {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--links-gap);
+  z-index: var(--links-z-index);
+  background-color: var(--links-bg);
+  padding: var(--links-padding);
+  border-radius: var(--links-radius);
+  box-shadow: var(--links-shadow);
+  opacity: var(--links-opacity-visible);
+  transition:
+    opacity var(--links-transition),
+    transform var(--links-transition);
+}
+
+.links.latenzien {
+  opacity: var(--links-opacity-hidden);
+  z-index: -1;
+  transform: var(--links-latenzien-transform);
+}
+
+.links button {
+  align-self: flex-end;
+  font-size: var(--links-close-font-size);
+  background-color: transparent;
+  color: var(--links-close-color);
+  border: 0;
+  cursor: pointer;
+}
+
+.links .block {
+  display: flex;
+  align-items: center;
+  gap: var(--links-block-gap);
+}
+
+.links .block div {
+  width: var(--links-block-div-size);
+  height: var(--links-block-div-size);
+  border-radius: 50%;
+}
+
+#oranje {
+  background-color: var(--oranje);
+}
+#donker {
+  background-color: var(--donker);
+}
+#licht {
+  background-color: var(--licht);
+}
+
+.links .block p {
+  font-size: var(--links-block-font-size);
+  color: #222;
+}
+
+.block {
+  display: flex;
+}
+
+@media (max-width: 480px) {
+  .links {
+    width: var(--links-mobile-width);
+    padding: var(--links-mobile-padding);
+  }
+
+  .links .block p {
+    font-size: var(--links-mobile-block-font-size);
+  }
+
+  .links .block div {
+    width: var(--links-mobile-div-size);
+    height: var(--links-mobile-div-size);
+  }
+
+  .links button {
+    font-size: var(--links-mobile-close-font-size);
+  }
+}

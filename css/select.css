@@ -1,0 +1,123 @@
+@import url("https://fonts.googleapis.com/css2?family=Jaro:opsz@6..72&display=swap");
+
+:root {
+  --font: "Jaro", sans-serif;
+
+  --bg-container: linear-gradient(180deg, #f8f7ff 0%, #f1efff 100%);
+  --bg-menu: #e8f8f1;
+  --bg-content: #ffffff;
+
+  --btn-primary: linear-gradient(135deg, #4cd964, #2ecc71);
+  --btn-primary-hover: linear-gradient(135deg, #1cc722, #459f48);
+  --btn-secondary: #d6f8e3;
+  --btn-secondary-hover: #b1e9c6;
+  --btn-text: #ffffff;
+
+  --input-border: #2ecc71;
+  --border-radius: 1vw;
+  --btn-radius: 20px;
+  --btn-hover-scale: 1.05;
+  --btn-secondary-hover-scale: 1.1;
+
+  --shadow: rgba(0, 0, 0, 0.15);
+}
+
+* {
+  font-family: var(--font);
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  display: grid;
+  grid-template-areas: "menu content";
+  grid-template-columns: 2fr 1fr;
+  gap: 0.5vw;
+  background-color: var(--bg-container);
+  padding: 0.5vw;
+  height: 100vh;
+}
+
+.container div {
+  background-color: var(--bg-content);
+  padding: 1vw;
+  border-radius: var(--border-radius);
+  box-shadow: 0 0.8rem 2rem rgba(72, 196, 119, 0.18); /* subtiele groene schaduw */
+}
+
+.container div.menu {
+  background-color: var(--bg-menu);
+  grid-area: menu;
+  overflow: auto;
+}
+
+.container div.content {
+  background-color: var(--bg-content);
+  grid-area: content;
+  border-radius: var(--border-radius);
+}
+
+img {
+  min-width: 10vw;
+  min-height: 18vh;
+}
+
+#start {
+  padding: 1rem 2rem;
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  border: none;
+  background: var(--btn-primary);
+  border-radius: var(--btn-radius);
+  cursor: pointer;
+  transition: 0.2s;
+  color: var(--btn-text);
+  box-shadow: 0 0.7rem 1.6rem rgba(72, 196, 119, 0.3);
+}
+
+#start:hover {
+  transform: scale(var(--btn-hover-scale));
+  background: var(--btn-primary-hover);
+  box-shadow: 0 1rem 2rem rgba(72, 196, 119, 0.4);
+}
+
+button {
+  margin: 1rem 2rem;
+  background-color: var(--btn-secondary);
+  border: none;
+  box-shadow: 0 0.6rem 1.4rem rgba(72, 196, 119, 0.28);
+  border-radius: var(--border-radius);
+  transition: 0.2s;
+}
+
+button:hover {
+  background-color: var(--btn-secondary-hover);
+  transform: scale(var(--btn-secondary-hover-scale));
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#info {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+input {
+  border-radius: 5vw;
+  border: solid 0.2vw var(--input-border);
+}
+
+@media (max-width: 480px) {
+  img {
+    min-width: 4vw;
+    min-height: 8vh;
+  }
+}

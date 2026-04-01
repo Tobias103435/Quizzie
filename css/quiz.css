@@ -1,0 +1,146 @@
+:root {
+  --primary: #4caf50;
+  --secondary: #4caf4f88;
+  --accent-dark: #a2d729;
+  --text: #222;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: white;
+  color: var(--text);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 2vh 3vw;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+#progress {
+  width: 100%;
+  max-width: 90vw;
+  height: 1vh;
+  background: #eee;
+  border-radius: 2vh;
+  overflow: hidden;
+  margin-bottom: 2vh;
+}
+
+#bar {
+  width: 0%;
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+#tijd {
+  font-weight: bold;
+  color: var(--primary);
+  font-size: 2.2vh;
+  margin-bottom: 1vh;
+}
+
+#vraag {
+  text-align: center;
+  width: 100%;
+  max-width: 75vw;
+  margin-bottom: 3vh;
+  font-size: 2.8vh;
+}
+
+#buttons {
+  margin-top: auto;
+  width: 100%;
+  max-width: 90vw;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2vh;
+}
+
+.but {
+  width: 100%;
+  height: 12vh;
+  border: none;
+  border-radius: 1.5vh;
+
+  background: var(--primary);
+  color: white;
+  font-size: 2.2vh;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 1vh 2vh rgba(0, 0, 0, 0.15);
+}
+
+.but:hover,
+.next:hover {
+  background: var(--accent-dark);
+  transform: translateY(-0.4vh);
+  color: white;
+}
+
+.but:active {
+  transform: translateY(0);
+  box-shadow: 0 0.5vh 1vh rgba(0, 0, 0, 0.2);
+}
+
+#next {
+  margin-top: auto;
+  width: 100%;
+  max-width: 90vw;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2vh;
+}
+
+.in {
+  padding: 2vh;
+  border-radius: 1vh;
+  border: 0.2vh solid #ccc;
+  font-size: 2vh;
+}
+
+.next {
+  padding: 2vh;
+  border: none;
+  border-radius: 1vh;
+  background: var(--primary);
+  color: white;
+  font-size: 2vh;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  margin: 0 auto 2vh auto;
+  width: 80vw;
+  height: auto;
+  max-height: 50vh;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  #buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .but {
+    height: 10vh;
+    font-size: 2.3vh;
+  }
+
+  #vraag {
+    font-size: 2.5vh;
+  }
+}

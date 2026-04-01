@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Site</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jaro:opsz@6..72&display=swap"
+      rel="stylesheet"
+    />
+    <script src="js/home.js" defer></script>
+  </head>
+
+  <body>
+    <nav>
+      <a href="#top">Home</a> | <a href="#leaderboard">Leaderboard</a> |
+
+      <div class="dropdown">
+        <a href="#over" class="dropdown-title">Over ons</a>
+        <div class="dropdown-content">
+          <a href="#over" onclick="toon('tuttebel')">Isabel</a>
+          <a href="#over" onclick="toon('Tobias')">Tobias</a>
+        </div>
+        <br />
+      </div>
+
+      | <a href="#doel">Doel</a>
+    </nav>
+
+    <div style="height: 7vh"></div>
+
+    <section id="top" class="container hero">
+      <h1>Klimaat Quiz♻️</h1>
+      <p>
+        Een quiz die gemaakt is om je kennis te testen over klimaatverandering
+      </p>
+
+      <!-- <p id="red"><strong>!Kies de quiz van...!</strong></p> -->
+      <select onchange="uitleg()" id="gekozen">
+        <option value="kies">Kies een Quiz</option>
+        <option value="Tobias">Oorzaak</option>
+        <option value="Isabel">Oplossingen</option>
+      </select>
+      <p id="uitleg">Kies eerst een Quiz</p>
+      <p id="uitlegg"></p>
+      <button id="Start" disabled>start quiz!</button>
+    </section>
+
+    <div style="height: 30vh"></div>
+
+    <section id="leaderboard" class="container">
+      <h2>- Leaderboard -</h2>
+      <div class="lb">
+        <iframe
+          src="Leaderboard/LeaderboadHome.html"
+          frameborder="0"
+          scrolling="no"
+        ></iframe>
+        <a href="Leaderboard/LeaderboardPage.html"
+          ><button id="lknop">➜</button></a
+        >
+      </div>
+    </section>
+
+    <div style="height: 30vh"></div>
+
+    <section id="over" class="container">
+      <h2>- Over ons -</h2>
+      <div id="tuttebel">
+        <h1>Isabel</h1>
+        <img src="schoolfotos/Ischool.jpeg" alt="Isabel" />
+        <p>
+          Mijn naam is Isabel ik doe de opleiding creative software development.
+          ik ben 19 jaar oud. Mijn hobbys zijn snowboarden samen met tobi, gamen
+          en coderen.
+        </p>
+      </div>
+      <div id="Tobias">
+        <h1>Tobias</h1>
+        <img src="schoolfotos/Tschool.png" alt="Tobias" />
+        <p>
+          Mijn naam is Tobias ik doe de opleiding creative software development.
+          Ik ben 16 jaar oud. Mijn hobbys zijn tennis, projecten maken,
+          snowboarden samen met Isa en gamen.
+        </p>
+      </div>
+    </section>
+
+    <div style="height: 30vh"></div>
+
+    <section id="doel" class="container">
+      <h2>- Doel -</h2>
+      <p>
+        Het doel van deze quiz is om bezoekers op een leuke en interactieve
+        manier meer te leren over klimaatverandering. Door korte vragen testen
+        gebruikers hun kennis en worden. De quiz stimuleert vooral jongeren om
+        na te denken over hun eigen impact op het klimaat en motiveert hen om
+        hun score te verbeteren via het leaderboard.
+      </p>
+    </section>
+    <div style="height: 10vh"></div>
+  </body>
+</html>

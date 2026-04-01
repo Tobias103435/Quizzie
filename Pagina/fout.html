@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="../js/fout.js" defer></script>
+    <link rel="stylesheet" href="../css/fout.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jaro:opsz@6..72&display=swap"
+      rel="stylesheet"
+    />
+    <title>Fout</title>
+  </head>
+  <body>
+    <h1>Controleer je antwoorden</h1>
+    <button onclick="popup()" event.stopPropagation()>?</button>
+    <div class="links">
+      <button onclick="popup()" event.stopPropagation()>x</button>
+      <div class="block">
+        <div id="oranje"></div>
+        <p>Oranje betekent: zelf goed of fout nakijken</p>
+      </div>
+      <div class="block">
+        <div id="donker"></div>
+        <p>Rood betekent: antwoord is fout</p>
+      </div>
+      <div class="block">
+        <div id="licht"></div>
+        <p>Groen betekent: antwoord is goed</p>
+      </div>
+    </div>
+    <div id="dropdown"></div>
+    <p id="fout"></p>
+    <button onclick="controleert()">controleer</button>
+  </body>
+</html>

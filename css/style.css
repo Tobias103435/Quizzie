@@ -1,0 +1,364 @@
+@import url("https://fonts.googleapis.com/css2?family=Jaro:opsz@6..72&display=swap");
+
+:root {
+  --font: "Jaro", sans-serif;
+
+  --bg-body: linear-gradient(180deg, #f8f7ff 0%, #f1efff 100%);
+  --text-color: #222;
+  --text-muted: #606060;
+
+  --primary: #4caf50;
+  --primary-dark: #459f48;
+  --primary-light: rgba(93, 183, 112, 0.12);
+
+  --accent: #ff5a7a;
+
+  --card-bg: #ffffff;
+  --card-gradient: linear-gradient(180deg, #ffffff 0%, #f6f4ff 100%);
+  --card-shadow-light: rgba(147, 129, 255, 0.18);
+  --card-shadow-medium: rgba(147, 129, 255, 0.22);
+  --card-shadow-dark: rgba(147, 129, 255, 0.28);
+  --card-shadow-xl: rgba(147, 129, 255, 0.34);
+
+  --border-radius: 1.2rem;
+  --border-radius-small: 0.8rem;
+  --border-radius-circle: 999rem;
+
+  --blur-backdrop: 0.7rem;
+  --transition-fast: 0.18s;
+  --transition: 0.2s;
+
+  --pulse-scale: 1.04;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-body);
+  color: var(--text-color);
+}
+
+.container {
+  width: min(56rem, 92vw);
+  margin-inline: auto;
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 3vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  padding-block: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  backdrop-filter: blur(var(--blur-backdrop));
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+nav p {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 1vw;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text-color);
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.6rem;
+  transition: var(--transition);
+}
+
+nav a:hover {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+nav a.active {
+  outline: 0.14rem solid var(--primary-dark);
+  background: var(--primary-light);
+}
+
+.dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.dropdown::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 1rem;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 50%;
+  transform: translateX(-50%) translateY(0.6rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.8rem 1rem;
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0.9rem 2.2rem var(--card-shadow-light);
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transition-fast) ease;
+  white-space: nowrap;
+}
+
+.dropdown:hover .dropdown-content {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  text-align: center;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  letter-spacing: 0.06rem;
+  text-align: center;
+  position: relative;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 0.25rem;
+  background: var(--primary-dark);
+  margin-top: 0.5rem;
+  margin-inline: auto;
+  border-radius: var(--border-radius-circle);
+  opacity: 0.9;
+}
+
+p {
+  font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+  line-height: 1.7;
+  text-align: center;
+  color: var(--text-color);
+  max-width: 65ch;
+}
+
+#red {
+  color: var(--accent);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  text-align: center;
+}
+
+#gekozen {
+  font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--border-radius-small);
+  border: 0.08rem solid rgba(0, 0, 0, 0.12);
+  background: var(--card-bg);
+}
+
+#Start,
+#lknop {
+  padding: 0.9rem 1.6rem;
+  font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+  border: none;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: var(--transition);
+  color: white;
+  box-shadow: 0 0.6rem 1.2rem var(--card-shadow-dark);
+}
+
+#Start:hover,
+#lknop:hover {
+  transform: translateY(-0.12rem) scale(1.02);
+  box-shadow: 0 0.9rem 1.6rem var(--card-shadow-medium);
+}
+
+.lb {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+iframe {
+  width: min(63rem, 92vw);
+  height: min(80vh, 52rem);
+  border: none;
+  border-radius: 1.4rem;
+  overflow: hidden;
+  background: var(--card-gradient);
+  box-shadow: 0 0.9rem 2.2rem var(--card-shadow-light);
+}
+
+#over > div {
+  width: min(34rem, 92vw);
+  text-align: center;
+  background: var(--card-gradient);
+  padding: 2rem 1.5rem;
+  border-radius: 1.6rem;
+  box-shadow: 0 0.9rem 2.2rem var(--card-shadow-light);
+  transition: var(--transition) ease;
+}
+
+#over > div:hover {
+  transform: translateY(-0.2rem);
+  box-shadow: 0 1.2rem 2.6rem var(--card-shadow-medium);
+}
+
+#over img {
+  width: min(12rem, 60vw);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--border-radius-circle);
+  margin-block: 0.8rem 1rem;
+  border: 0.22rem solid var(--primary);
+  box-shadow: 0 0.8rem 1.6rem var(--card-shadow-medium);
+}
+
+#doel.container {
+  width: min(56rem, 92vw);
+  border-radius: 1.8rem;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  box-shadow: 0 1.3rem 3rem var(--card-shadow-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+#doel.container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top,
+    rgba(255, 255, 255, 0.22),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+#doel.container h2,
+#doel.container p {
+  color: rgba(255, 255, 255, 0.96);
+}
+
+#doel.container h2::after {
+  background: rgba(255, 255, 255, 0.9);
+  opacity: 1;
+}
+
+#Tobias {
+  display: none;
+}
+
+footer {
+  padding-block: 2rem;
+  opacity: 0.45;
+}
+
+@media (max-width: 40rem) {
+  iframe {
+    height: min(65vh, 32rem);
+  }
+
+  #over > div {
+    padding: 1.6rem 1.2rem;
+  }
+}
+
+.hero {
+  position: relative;
+  padding-top: clamp(2rem, 6vw, 4rem);
+  padding-bottom: clamp(2rem, 6vw, 4rem);
+  background: var(--card-gradient);
+  border-radius: 1.8rem;
+  box-shadow: 0 1.4rem 3.2rem var(--card-shadow-light);
+}
+
+.hero h1 {
+  position: relative;
+  letter-spacing: 0.05em;
+}
+
+.hero h1::before {
+  content: "";
+  position: absolute;
+  inset: -1rem -2rem;
+  background: radial-gradient(circle, var(--primary), transparent 70%);
+  filter: blur(1.5rem);
+  z-index: -1;
+}
+
+#Start {
+  position: relative;
+  overflow: hidden;
+}
+
+#Start::after {
+  content: "";
+  position: absolute;
+  inset: -0.3rem;
+  border-radius: inherit;
+  background: radial-gradient(circle, var(--primary), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: -1;
+}
+
+#Start:hover::after {
+  opacity: 1;
+}
+
+@keyframes startPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(var(--pulse-scale));
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+#Start {
+  animation: startPulse 2.6s ease-in-out infinite;
+}
+
+#Start:hover {
+  animation: none;
+}
+
+#uitleg,
+#uitlegg {
+  color: var(--text-muted);
+}

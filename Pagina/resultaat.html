@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Resultaat</title>
+    <script type="module" src="../js/quiz.js" defer></script>
+    <link rel="stylesheet" href="../css/resultaat.css" />
+  </head>
+
+  <body>
+    <main class="card">
+      <h1>Goed gedaan!</h1>
+
+      <p class="subtitle">Je score is:</p>
+
+      <div id="score-box"><span id="score">0</span> / 25</div>
+
+      <a href="../index.html"
+        ><button class="btn" onclick="leeg()">Terug naar quiz</button></a
+      ><br />
+      <p>Je staat <span id="positie">...</span>de op de leaderboard</p>
+      <br />
+      <a href="../Leaderboard/LeaderboardPage.html"
+        ><button>Leaderboard</button></a
+      >
+    </main>
+  </body>
+</html>

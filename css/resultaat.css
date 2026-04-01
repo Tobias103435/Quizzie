@@ -1,0 +1,116 @@
+@import url("https://fonts.googleapis.com/css2?family=Jaro:opsz@6..72&display=swap");
+
+:root {
+  --bg: #f8f7ff;
+  --primary: #4caf50;
+  --secondary: #4caf4f88;
+  --accent-light: #ffeedd;
+  --accent-dark: #ffd8be;
+  --text: #222;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Jaro", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 1rem;
+}
+
+#score {
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  background: white;
+  padding: 0.4em 0.8em;
+  border-radius: 0.6rem;
+  border: 0.125rem solid var(--secondary);
+}
+
+button {
+  font-family: "Jaro", sans-serif;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  padding: 0.9em 1.8em;
+  border-radius: 0.9rem;
+  border: none;
+  cursor: pointer;
+
+  background-color: var(--primary);
+  color: white;
+
+  transition: all 0.2s ease;
+
+  min-height: 3rem;
+}
+
+button:hover {
+  background-color: var(--secondary);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: white;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+
+  width: min(100%, 32rem);
+}
+
+.subtitle {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  opacity: 0.8;
+}
+
+#score-box {
+  font-size: clamp(1.2rem, 5vw, 1.8rem);
+  margin-bottom: 1.8rem;
+  background: var(--accent-light);
+  padding: 1em 1.6em;
+  border-radius: 1rem;
+  display: inline-block;
+}
+
+.btn {
+  background-color: white;
+  border: 0.125rem solid var(--primary);
+  color: var(--primary);
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+
+  button {
+    width: 100%;
+  }
+}
